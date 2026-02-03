@@ -500,6 +500,12 @@ require('lazy').setup({
 
       -- Useful status updates for LSP.
       { 'j-hui/fidget.nvim', opts = {} },
+      -- 2026-05-06 Commented out to fix rebase?
+--      -- Allows extra capabilities provided by blink.cmp
+--      'saghen/blink.cmp',
+--
+--      -- JSON/YAML schemas
+--      'b0o/schemastore.nvim',
     },
     config = function()
       -- Brief aside: **What is LSP?**
@@ -657,7 +663,11 @@ require('lazy').setup({
       -- You can press `g?` for help in this menu.
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
-        -- You can add other tools here that you want Mason to install
+        'black', -- Python formatter
+        'isort', -- Python import sorter
+        'prettier', -- JavaScript/TypeScript/JSON/YAML/HTML/CSS formatter
+        'shfmt', -- Shell script formatter
+        'stylua', -- Lua formatter
       })
 
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -708,6 +718,21 @@ require('lazy').setup({
         --
         -- You can use 'stop_after_first' to run the first available formatter from the list
         -- javascript = { "prettierd", "prettier", stop_after_first = true },
+        bash = { 'shfmt' },
+        css = { 'prettier' },
+        html = { 'prettier' },
+        javascript = { 'prettier' },
+        javascriptreact = { 'prettier' },
+        json = { 'prettier' },
+        jsonc = { 'prettier' },
+        lua = { 'stylua' },
+        markdown = { 'prettier' },
+        python = { 'isort', },
+        scss = { 'prettier' },
+        sh = { 'shfmt' },
+        typescript = { 'prettier' },
+        typescriptreact = { 'prettier' },
+        yaml = { 'prettier' },
       },
     },
   },
@@ -1010,12 +1035,25 @@ vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
   end,
 })
 
+require('lazy').setup {
+  root = '~/.config/nvim/lazy.nvim', -- Set the root path
+  plugins = {
+    -- We'll list plugins here
+  },
+}
+
 return {
   {
     'FabijanZulj/blame.nvim',
     lazy = false,
     config = function()
       require('blame').setup {}
+    end,
+  },
+  {
+    'hrsh7th/nvim-cmp',
+    opts = function(_, opts)
+      opts.completion.menu.auto_show = false
     end,
   },
 }
