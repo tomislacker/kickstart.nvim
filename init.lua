@@ -997,6 +997,9 @@ vim.keymap.set('n', '<Esc>[1;3D', ':prev<CR>')
 -- Alt + Right = Next File
 vim.keymap.set('n', '<Esc>[1;3C', ':next<CR>')
 
+-- F3 Toggle search highlight
+vim.keymap.set('n', '<F3>', ':set hlsearch!<CR>')
+
 -- Ref: https://vi.stackexchange.com/a/41388
 vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
   pattern = { '*' },
