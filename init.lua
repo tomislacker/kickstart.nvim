@@ -620,6 +620,45 @@ require('lazy').setup({
         stylua = {}, -- Used to format Lua code
 
         -- Special Lua Config, as recommended by neovim help docs
+        -- Bash
+        bashls = {},
+
+        -- YAML
+        yamlls = {
+          settings = {
+            yaml = {
+              schemas = {
+                ['https://json.schemastore.org/github-workflow.json'] = '/.github/workflows/*',
+                ['https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json'] = 'docker-compose*.yml',
+              },
+              format = {
+                enable = false, -- Disable auto-formatting to preserve quote style
+              },
+              validate = true,
+            },
+          },
+        },
+
+        -- JSON
+        jsonls = {
+          settings = {
+            json = {
+              schemas = require('schemastore').json.schemas(),
+              validate = { enable = true },
+            },
+          },
+        },
+
+        -- Docker
+        dockerls = {},
+
+        -- HTML
+        html = {},
+
+        -- CSS
+        cssls = {},
+
+        -- Lua
         lua_ls = {
           on_init = function(client)
             client.server_capabilities.documentFormattingProvider = false -- Disable formatting (formatting is done by stylua)
