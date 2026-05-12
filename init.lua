@@ -500,12 +500,11 @@ require('lazy').setup({
 
       -- Useful status updates for LSP.
       { 'j-hui/fidget.nvim', opts = {} },
-      -- 2026-05-06 Commented out to fix rebase?
---      -- Allows extra capabilities provided by blink.cmp
---      'saghen/blink.cmp',
---
---      -- JSON/YAML schemas
---      'b0o/schemastore.nvim',
+      -- Allows extra capabilities provided by blink.cmp
+      'saghen/blink.cmp',
+
+      -- JSON/YAML schemas
+      'b0o/schemastore.nvim',
     },
     config = function()
       -- Brief aside: **What is LSP?**
