@@ -951,12 +951,17 @@ require('lazy').setup({
     branch = 'main',
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter-intro`
     config = function()
-      require('nvim-treesitter.configs').setup {
-        ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
-        auto_install = true,
-        highlight = { enable = true },
-        indent = { enable = true },
-      }
+      vim.schedule(function()
+        local ok, ts_configs = pcall(require, 'nvim-treesitter.configs')
+        if ok then
+          ts_configs.setup {
+            ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
+            auto_install = true,
+            highlight = { enable = true },
+            indent = { enable = true },
+          }
+        end
+      end)
     end,
   },
 
