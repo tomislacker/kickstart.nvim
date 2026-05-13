@@ -607,20 +607,26 @@ require('lazy').setup({
       local servers = {
         -- clangd = {},
         -- gopls = {},
-        -- pyright = {},
         -- rust_analyzer = {},
         --
         -- Some languages (like typescript) have entire language plugins that can be useful:
         --    https://github.com/pmizio/typescript-tools.nvim
         --
-        -- But for many setups, the LSP (`ts_ls`) will work just fine
-        -- ts_ls = {},
 
         stylua = {}, -- Used to format Lua code
 
         -- Special Lua Config, as recommended by neovim help docs
         -- Bash
         bashls = {},
+
+        -- Python
+        pyright = {},
+
+        -- Node.js / TypeScript
+        ts_ls = {},
+
+        -- Terraform
+        terraform_ls = {},
 
         -- YAML
         yamlls = {
@@ -706,6 +712,7 @@ require('lazy').setup({
         'prettier', -- JavaScript/TypeScript/JSON/YAML/HTML/CSS formatter
         'shfmt', -- Shell script formatter
         'stylua', -- Lua formatter
+        'terraform-fmt', -- Terraform formatter
       })
 
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -765,9 +772,10 @@ require('lazy').setup({
         jsonc = { 'prettier' },
         lua = { 'stylua' },
         markdown = { 'prettier' },
-        python = { 'isort', },
+        python = { 'isort', 'black' },
         scss = { 'prettier' },
         sh = { 'shfmt' },
+        terraform = { 'terraform_fmt' },
         typescript = { 'prettier' },
         typescriptreact = { 'prettier' },
         yaml = { 'prettier' },
@@ -955,7 +963,7 @@ require('lazy').setup({
         local ok, ts_configs = pcall(require, 'nvim-treesitter.configs')
         if ok then
           ts_configs.setup {
-            ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
+            ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'python', 'typescript', 'javascript', 'terraform', 'yaml', 'json' },
             auto_install = true,
             highlight = { enable = true },
             indent = { enable = true },
