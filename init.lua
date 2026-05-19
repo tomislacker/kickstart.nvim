@@ -91,7 +91,7 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
-vim.g.have_nerd_font = false
+vim.g.have_nerd_font = true
 
 -- [[ Setting options ]]
 -- See `:help vim.o`
@@ -626,7 +626,7 @@ require('lazy').setup({
         ts_ls = {},
 
         -- Terraform
-        terraform_ls = {},
+        -- terraform_ls = {}, -- Not available in Mason registry
 
         -- YAML
         yamlls = {
@@ -705,14 +705,30 @@ require('lazy').setup({
       --    :Mason
       --
       -- You can press `g?` for help in this menu.
-      local ensure_installed = vim.tbl_keys(servers or {})
+
+      -- Map lspconfig server names to Mason package names
+      local mason_lsp_mapping = {}
+
+      local ensure_installed = {}
+      for server_name in pairs(servers or {}) do
+        table.insert(ensure_installed, mason_lsp_mapping[server_name] or server_name)
+      end
+
       vim.list_extend(ensure_installed, {
         'black', -- Python formatter
         'isort', -- Python import sorter
         'prettier', -- JavaScript/TypeScript/JSON/YAML/HTML/CSS formatter
         'shfmt', -- Shell script formatter
         'stylua', -- Lua formatter
-        'terraform-fmt', -- Terraform formatter
+        -- Linters
+        'eslint_d', -- JavaScript/TypeScript linter
+        'flake8', -- Python linter
+        'shellcheck', -- Bash linter
+        'jsonlint', -- JSON linter
+        'yamllint', -- YAML linter
+        'tflint', -- Terraform linter
+        'hadolint', -- Docker linter
+        'markdownlint', -- Markdown linter
       })
 
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -775,7 +791,6 @@ require('lazy').setup({
         python = { 'isort', 'black' },
         scss = { 'prettier' },
         sh = { 'shfmt' },
-        terraform = { 'terraform_fmt' },
         typescript = { 'prettier' },
         typescriptreact = { 'prettier' },
         yaml = { 'prettier' },
@@ -934,6 +949,9 @@ require('lazy').setup({
       -- - sr)'  - [S]urround [R]eplace [)] [']
       require('mini.surround').setup()
 
+      -- Toggle comments with gc operator
+      require('mini.comment').setup()
+
       -- Simple and easy statusline.
       --  You could remove this setup call if you don't like it,
       --  and try some other statusline plugin
@@ -984,8 +1002,8 @@ require('lazy').setup({
   --
   -- require 'kickstart.plugins.debug',
   -- require 'kickstart.plugins.indent_line',
-  -- require 'kickstart.plugins.lint',
-  -- require 'kickstart.plugins.autopairs',
+  require 'kickstart.plugins.lint',
+  require 'kickstart.plugins.autopairs',
   -- require 'kickstart.plugins.neo-tree',
   -- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommended keymaps
 
@@ -993,7 +1011,7 @@ require('lazy').setup({
   --    This is the easiest way to modularize your config.
   --
   --  Uncomment the following line and add your plugins to `lua/custom/plugins/*.lua` to get going.
-  -- { import = 'custom.plugins' },
+  { import = 'custom.plugins' },
   --
   -- For additional information with loading, sourcing and examples see `:help lazy.nvim-🔌-plugin-spec`
   -- Or use telescope!
