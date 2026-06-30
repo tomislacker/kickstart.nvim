@@ -635,6 +635,7 @@ require('lazy').setup({
               schemas = {
                 ['https://json.schemastore.org/github-workflow.json'] = '/.github/workflows/*',
                 ['https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json'] = 'docker-compose*.yml',
+                ['https://raw.githubusercontent.com/CircleCI-Public/circleci-yaml-language-server/refs/heads/main/schema.json'] = '.circleci/config.y*ml',
               },
               format = {
                 enable = false, -- Disable auto-formatting to preserve quote style
