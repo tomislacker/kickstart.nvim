@@ -873,6 +873,18 @@ require('lazy').setup({
 
       sources = {
         default = { 'lsp', 'path', 'snippets' },
+        providers = {
+          commits = {
+            name = 'commits',
+            module = 'custom.blink-cmp-commits',
+            enabled = function()
+              return vim.bo.filetype == 'gitcommit'
+            end,
+          },
+        },
+        per_filetype = {
+          gitcommit = { 'commits' },
+        },
       },
 
       snippets = { preset = 'luasnip' },
