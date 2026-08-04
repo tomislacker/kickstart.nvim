@@ -5,9 +5,10 @@ nvim
 
 spell/
 
-# lazy-lock.json is intentionally tracked in this personal fork so plugin versions are
-# reproducible - see https://lazy.folke.io/usage/lockfile
-# (Upstream `nvim-lua/kickstart.nvim` ignores it to avoid unneeded merge conflicts.)
+# nvim-pack-lock.json is intentionally tracked in this personal fork so plugin versions are
+# reproducible - see :help vim.pack-lockfile
+# (Upstream `nvim-lua/kickstart.nvim` ignores it to avoid unneeded merge conflicts, so the
+# `nvim-pack-lock.json` entry from upstream's .gitignore is deliberately left out here.)
 
 .DS_Store
 
