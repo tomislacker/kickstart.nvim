@@ -234,6 +234,15 @@ do
   vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
   vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+  --  The maps above are normal-mode only, so inside a terminal they are sent to the running
+  --  program instead. ALT+<hjkl> leaves terminal mode and switches window in one step.
+  --  ALT rather than CTRL because a TUI is likely to want <C-h> (backspace), <C-j> (newline),
+  --  <C-k> (kill line) and <C-l> (clear screen) for itself -- Claude Code uses all four.
+  vim.keymap.set('t', '<M-h>', '<C-\\><C-n><C-w>h', { desc = 'Move focus to the left window' })
+  vim.keymap.set('t', '<M-l>', '<C-\\><C-n><C-w>l', { desc = 'Move focus to the right window' })
+  vim.keymap.set('t', '<M-j>', '<C-\\><C-n><C-w>j', { desc = 'Move focus to the lower window' })
+  vim.keymap.set('t', '<M-k>', '<C-\\><C-n><C-w>k', { desc = 'Move focus to the upper window' })
+
   -- Buffer navigation.
   --  <S-l>/<S-h> cycle forward/back through open buffers. This shadows the default
   --  H/L (jump to top/bottom of the visible screen) -- use zt/zb/zz to scroll or
