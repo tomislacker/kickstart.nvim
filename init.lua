@@ -212,6 +212,18 @@ vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right win
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+-- Buffer navigation.
+--  <S-l>/<S-h> cycle forward/back through open buffers. This shadows the default
+--  H/L (jump to top/bottom of the visible screen) -- use zt/zb/zz to scroll or
+--  gg/G to jump if you miss them.
+vim.keymap.set('n', '<S-l>', '<cmd>bnext<CR>', { desc = 'Next buffer' })
+vim.keymap.set('n', '<S-h>', '<cmd>bprevious<CR>', { desc = 'Previous buffer' })
+
+--  Toggle between the current and previously edited buffer, same as the built-in <C-^>.
+--  Many terminals send NUL for CTRL+Space, so map <Nul> as well to cover both cases.
+vim.keymap.set('n', '<C-Space>', '<C-^>', { desc = 'Toggle to alternate buffer' })
+vim.keymap.set('n', '<Nul>', '<C-^>', { desc = 'Toggle to alternate buffer' })
+
 -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
 -- vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
 -- vim.keymap.set("n", "<C-S-l>", "<C-w>L", { desc = "Move window to the right" })
