@@ -1070,10 +1070,10 @@ vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
 vim.opt.smartindent = true
 
--- Alt + Left = Previous File
-vim.keymap.set('n', '<Esc>[1;3D', ':prev<CR>')
--- Alt + Right = Next File
-vim.keymap.set('n', '<Esc>[1;3C', ':next<CR>')
+-- Alt + Left = Previous Buffer
+vim.keymap.set('n', '<Esc>[1;3D', '<cmd>bprevious<CR>', { desc = 'Previous buffer' })
+-- Alt + Right = Next Buffer
+vim.keymap.set('n', '<Esc>[1;3C', '<cmd>bnext<CR>', { desc = 'Next buffer' })
 
 -- F3 Toggle search highlight
 vim.keymap.set('n', '<F3>', ':set hlsearch!<CR>')
